@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RoutePilot | Free Route Optimizer for Multiple Addresses</title>
+    <meta name="description" content="Route optimizer for multiple addresses. Get free route optimization for up to 50 stops, import CSV/TXT lists, and open your directions in Google Maps." />
+    <meta name="theme-color" content="#0866ff" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/routepilot-192.png?v=rp" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="RoutePilot" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="RoutePilot | Free Route Optimizer for Multiple Addresses" />
+    <meta property="og:description" content="Route optimizer for multiple addresses. Get free route optimization for up to 50 stops, import CSV/TXT lists, and open your directions in Google Maps." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://routepilot.nedwebservices.com/" />
+    <meta property="og:site_name" content="RoutePilot" />
+    <meta property="og:image" content="https://routepilot.nedwebservices.com/routepilot-preview.png" />
+    <meta property="og:image:secure_url" content="https://routepilot.nedwebservices.com/routepilot-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RoutePilot — Plan your route. Save time and energy. Free route planning and optimization, with an optimized stop-order illustration." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RoutePilot | Free Route Optimizer for Multiple Addresses" />
+    <meta name="twitter:description" content="Route optimizer for multiple addresses. Get free route optimization for up to 50 stops, import CSV/TXT lists, and open your directions in Google Maps." />
+    <meta name="twitter:image" content="https://routepilot.nedwebservices.com/routepilot-preview.png" />
+    <meta name="twitter:image:alt" content="RoutePilot — Plan your route. Save time and energy. Free route planning and optimization, with an optimized stop-order illustration." />
+    <link rel="canonical" href="https://routepilot.nedwebservices.com/" />
+    <script async src="https://nedtraffic.replit.app/api/tracker.js" data-site="e21661e5-7aa0-4179-9052-f50f090930f0"></script>
+    <meta name="google-site-verification" content="Tdfhjhjzl4OcXG6rWMlk6G2D4CYgs3h9D74ipMml3mw" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "RoutePilot",
+        "url": "https://routepilot.nedwebservices.com/",
+        "description": "A free route optimizer for multiple addresses, with CSV/TXT import, up to 50 destinations, and Google Maps navigation.",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. RoutePilot is free to use and does not require an account or API key. Public address lookup and routing services have fair-use limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When OSRM road routing is available, RoutePilot uses estimated road distances and drive times from OpenStreetMap data. Times do not include live traffic. If road routing is unavailable, totals are clearly labeled approximate straight-line estimates, not road-accurate directions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Round trip vs one-way?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Round trip returns to the starting address. Fastest open route can finish at the last optimized stop. Fixed final address keeps the last address you entered as the endpoint. The first address always remains the start."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I navigate a long route in Google Maps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the Google Maps route links above the map. Long routes are split into numbered parts that work better on phones; open them in order because each part starts where the previous part ends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my data stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RoutePilot does not save your entered route on its server. Successful address lookups are cached in your browser. Address requests go to OpenStreetMap Nominatim and OSRM; site analytics are also loaded. Google receives route addresses only when you open a Google Maps link."
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/routepilot-32.png?v=rp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=rp" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" crossorigin src="/assets/index-BQviqi4w.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CrJD33Qw.css">
+  </head>
+  <body>
+    <div id="root">
+      <main class="static-shell">
+        <h1>Free Route Optimizer</h1>
+        <p>RoutePilot is a free route optimizer for multiple addresses. Get free route optimization by arranging up to 50 destinations using estimated driving time. Enter addresses or use a CSV route optimizer workflow to upload a CSV/TXT list.</p>
+        <details class="static-accordion" aria-labelledby="static-how-it-works">
+          <summary><h2 id="static-how-it-works">How route optimization works</h2></summary>
+          <p>To optimize a route for multiple addresses, enter your starting address first, then add your destinations. RoutePilot keeps the first address as the route start and reorders the remaining stops to find the best route between multiple addresses by estimated drive time. Choose a round trip, a fastest open route, or a fixed final address.</p>
+        </details>
+        <details class="static-accordion" aria-labelledby="static-csv">
+          <summary><h2 id="static-csv">Optimize up to 50 stops from a CSV</h2></summary>
+          <p>Upload a CSV or TXT file with one address per line or in an address column. RoutePilot detects common CSV address columns and supports up to 50 destinations plus the starting address. Check the address list, choose how the route should end, then optimize.</p>
+        </details>
+        <details class="static-accordion" aria-labelledby="static-faq">
+          <summary><h2 id="static-faq">RoutePilot FAQ</h2></summary>
+          <h3>Is it free?</h3>
+          <p>Yes. RoutePilot is free to use and does not require an account or API key. Public address lookup and routing services have fair-use limits.</p>
+          <h3>How accurate is it?</h3>
+          <p>When OSRM road routing is available, RoutePilot uses estimated road distances and drive times from OpenStreetMap data. Times do not include live traffic. If road routing is unavailable, totals are clearly labeled approximate straight-line estimates, not road-accurate directions.</p>
+          <h3>Round trip vs one-way?</h3>
+          <p>Round trip returns to the starting address. Fastest open route can finish at the last optimized stop. Fixed final address keeps the last address you entered as the endpoint. The first address always remains the start.</p>
+          <h3>How do I navigate a long route in Google Maps?</h3>
+          <p>Use the Google Maps route links above the map. Long routes are split into numbered parts that work better on phones; open them in order because each part starts where the previous part ends.</p>
+          <h3>Is my data stored?</h3>
+          <p>RoutePilot does not save your entered route on its server. Successful address lookups are cached in your browser. Address requests go to OpenStreetMap Nominatim and OSRM; site analytics are also loaded. Google receives route addresses only when you open a Google Maps link.</p>
+        </details>
+      </main>
+    </div>
+  </body>
+</html>
