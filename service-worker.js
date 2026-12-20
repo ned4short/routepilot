@@ -1,4 +1,4 @@
-const CACHE_NAME = 'routepilot-shell-v5';
+const CACHE_NAME = 'routepilot-shell-v6';
 const SHELL = ['./manifest.webmanifest', './favicon.svg?v=rp', './icons/routepilot-32.png?v=rp', './icons/routepilot-192.png?v=rp', './icons/routepilot-512.png?v=rp'];
 async function cacheShell(response, includeStaticAssets = false) {
   const cache = await caches.open(CACHE_NAME);
