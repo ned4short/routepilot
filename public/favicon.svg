@@ -1,0 +1,6 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>RoutePilot RP icon</title>
+  <rect width="180" height="180" rx="32" fill="#0866ff"/>
+  <path d="M19 140V40H53C77 40 89 54 89 73C89 88 82 99 70 104L93 140H66L47 108H42V140H19ZM42 85H52C62 85 66 81 66 74C66 66 62 62 52 62H42V85Z" fill="#fff"/>
+  <path d="M103 140V40H132C154 40 168 54 168 76C168 98 154 112 132 112H126V140H103ZM126 90H132C141 90 145 86 145 76C145 66 141 62 132 62H126V90Z" fill="#fff"/>
+</svg>
