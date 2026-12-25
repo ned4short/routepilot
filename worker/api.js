@@ -1,5 +1,5 @@
-// RoutePilot API — Cloudflare Pages Function.
-// Bindings (set in Cloudflare Pages → Settings):
+// RoutePilot API — called by worker/index.js for /api/* requests.
+// Bindings: ROUTES (KV, in wrangler.jsonc). Secrets (Worker → Settings → Variables and Secrets):
 //   ROUTES          KV namespace for accounts' saved routes
 //   SESSION_SECRET  secret, any long random text; signs sign-in links and cookies
 //   RESEND_API_KEY  secret, Resend API key for sign-in emails
@@ -148,7 +148,7 @@ async function saveRoute(env, request, user) {
   return json({ ok: true, id: key.split(":")[2], ...metadata });
 }
 
-export async function onRequest({ request, env }) {
+export async function handleApi(request, env) {
   const url = new URL(request.url);
   const parts = url.pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean);
   const method = request.method;

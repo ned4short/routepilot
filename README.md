@@ -2,24 +2,25 @@
 
 Free multi-stop route planner at https://routepilot.nedwebservices.com, with optional email sign-in so routes are saved and can be opened on any device.
 
-## Hosting: Cloudflare Pages (connected to this GitHub repo)
+## Hosting: Cloudflare Worker (connected to this GitHub repo)
 
-- Production branch: `cloudflare`
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Server code: `functions/api/[[path]].js` (Cloudflare Pages Functions, picked up automatically)
+- Git branch: `cloudflare`
+- Build command: `npm run build` · Deploy command: `npx wrangler deploy`
+- `wrangler.jsonc` serves the built site from `dist/` and sends `/api/*` to `worker/index.js` → `worker/api.js`
 
 Every push to the `cloudflare` branch is built and published by Cloudflare.
 
-### Settings in Cloudflare Pages → Settings
+### Settings
 
-| Name | Type | Value |
+| Name | Where | Value |
 |---|---|---|
-| `ROUTES` | KV namespace binding | a KV namespace, e.g. `routepilot-routes` |
-| `SESSION_SECRET` | Secret | any long random text (signs sign-in links and cookies; changing it signs everyone out) |
-| `RESEND_API_KEY` | Secret | Resend API key (same Resend account as Ned Clipper; domain nedwebservices.com) |
-| `MAIL_FROM` | Variable (optional) | default `RoutePilot <login@nedwebservices.com>` |
-| `ROUTE_DAYS` | Variable (optional) | how long saved routes are kept; default 30 |
+| `ROUTES` | `wrangler.jsonc` → `kv_namespaces` | KV namespace `routepilot-routes` (by its ID) |
+| `SESSION_SECRET` | Worker → Settings → Variables and Secrets (Secret) | any long random text (signs sign-in links and cookies; changing it signs everyone out) |
+| `RESEND_API_KEY` | Worker → Settings → Variables and Secrets (Secret) | Resend API key (same Resend account as Ned Clipper; domain nedwebservices.com) |
+| `MAIL_FROM` | optional secret | default `RoutePilot <login@nedwebservices.com>` |
+| `ROUTE_DAYS` | optional secret | how long saved routes are kept; default 30 |
+
+Use secrets (not plain variables) in the dashboard: `wrangler deploy` replaces plain variables with what is in `wrangler.jsonc`, but keeps secrets.
 
 If `ROUTES`, `SESSION_SECRET` or `RESEND_API_KEY` is missing, the "My routes" section is hidden and the planner works as before.
 
