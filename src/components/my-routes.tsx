@@ -31,7 +31,7 @@ export function MyRoutes({ account, routes, listError, onSignIn, onSignOut, onOp
   const [formError, setFormError] = useState('');
 
   if (!account.email) {
-    return <section className="my-routes" aria-label="My routes" data-testid="my-routes">
+    return <section id="my-routes" className="my-routes" aria-label="My routes" data-testid="my-routes">
       <h2 className="section-title">My routes</h2>
       {sentTo ? <div className="statusline" role="status" data-testid="status-link-sent">Check your email ({sentTo}) for a sign-in link from RoutePilot. It works for 20 minutes. <button type="button" className="link-button" onClick={() => { setSentTo(''); }}>Use a different email</button></div> : <>
         <p className="microcopy">Sign in with your email to save every route you optimize and open it on any device. Saved routes are kept for {account.days} days.</p>
@@ -43,14 +43,14 @@ export function MyRoutes({ account, routes, listError, onSignIn, onSignOut, onOp
         }}>
           <label className="sr-only" htmlFor="signin-email">Email address</label>
           <input id="signin-email" className="signin-input" type="email" inputMode="email" autoComplete="email" required placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} data-testid="input-signin-email" />
-          <button className="secondary" type="submit" disabled={sending} data-testid="button-signin">{sending ? 'Sending…' : 'Email me a sign-in link'}</button>
+          <button className="secondary" type="submit" disabled={sending} data-testid="button-signin">{sending ? 'Sending…' : 'Sign in'}</button>
         </form>
         {formError && <div className="alert" role="alert">{formError}</div>}
       </>}
     </section>;
   }
 
-  return <section className="my-routes" aria-label="My routes" data-testid="my-routes">
+  return <section id="my-routes" className="my-routes" aria-label="My routes" data-testid="my-routes">
     <div className="result-head"><h2 className="section-title">My routes</h2><button type="button" className="small-action" onClick={onSignOut} data-testid="button-signout">Sign out</button></div>
     <p className="microcopy">Signed in as <strong>{account.email}</strong>. Every route you optimize is saved here for {account.days} days.</p>
     {listError && <div className="alert" role="alert">{listError}</div>}

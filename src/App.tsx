@@ -209,6 +209,13 @@ export default function App() {
       })
       .catch((cause) => setRoutesError(cause instanceof Error ? cause.message : 'This route could not be saved to My routes.'));
   }, [plan, account?.email]);
+  function goToMyRoutes() {
+    const section = document.getElementById('my-routes');
+    if (!section) return;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const input = document.getElementById('signin-email') as HTMLInputElement | null;
+    if (input) window.setTimeout(() => input.focus({ preventScroll: true }), 450);
+  }
   async function requestSignIn(email: string): Promise<string | null> {
     try {
       const response = await fetch('/api/auth/email', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
@@ -501,7 +508,9 @@ export default function App() {
       <div className="topmeta">
         <span className="network"><i className={`dot ${online ? '' : 'off'}`} aria-hidden="true" />{online ? 'Online' : 'Offline'}</span>
         <nav className="header-actions" aria-label="Support and app actions">
-          <a className="install" href="https://www.nedairfilters.com/product/tipsanddonations/61" target="_blank" rel="noopener noreferrer" data-testid="link-donate">Donate</a>
+          {account
+            ? <button className="install" type="button" onClick={goToMyRoutes} data-testid="button-header-account">{account.email ? 'My Routes' : 'Sign in'}</button>
+            : <a className="install" href="https://www.nedairfilters.com/product/tipsanddonations/61" target="_blank" rel="noopener noreferrer" data-testid="link-donate">Donate</a>}
           <button className="install" type="button" onClick={shareApp}>Share</button>
           <button className="install" type="button" onClick={installApp} data-testid="button-install">Install app</button>
         </nav>
