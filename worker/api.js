@@ -135,8 +135,10 @@ async function saveRoute(env, request, user) {
   const existing = await listRoutes(env, user);
   if (existing.length >= MAX_ROUTES) return err(`You can keep up to ${MAX_ROUTES} saved routes. Delete some to save more.`, 409);
   const key = newRouteKey(user.uid);
+  const exp = nowSec() + routeDays(env) * 86400;
   const metadata = {
     t: Date.now(),
+    exp,
     n: Math.max(0, stops.length - 1 - (route.plan.effectiveMode === "round" ? 1 : 0)),
     first: String(stops[0]?.address || "").slice(0, 120),
     last: String(stops[stops.length - 1]?.address || "").slice(0, 120),
@@ -144,8 +146,23 @@ async function saveRoute(env, request, user) {
     mi: Math.round((+route.plan.totalKm || 0) / 1.609344 * 10) / 10,
     min: Math.round(+route.plan.totalMinutes || 0),
   };
-  await env.ROUTES.put(key, text, { expirationTtl: routeDays(env) * 86400, metadata });
+  await env.ROUTES.put(key, text, { expiration: exp, metadata });
   return json({ ok: true, id: key.split(":")[2], ...metadata });
+}
+
+// Rename keeps the route's original 30-day expiry.
+async function renameRoute(env, request, key) {
+  let body = {}; try { body = await request.json(); } catch { /* handled below */ }
+  const name = String(body.name ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+  const { value, metadata } = await env.ROUTES.getWithMetadata(key);
+  if (!value) return err("That route has expired or was deleted.", 404);
+  const meta = { ...(metadata || {}) };
+  if (name) meta.name = name; else delete meta.name;
+  const exp = +meta.exp || Math.floor((+meta.t || Date.now()) / 1000) + 30 * 86400;
+  meta.exp = exp;
+  if (exp <= nowSec() + 60) return err("That route is about to expire and can't be renamed.", 409);
+  await env.ROUTES.put(key, value, { expiration: exp, metadata: meta });
+  return json({ ok: true, name: meta.name || "" });
 }
 
 export async function handleApi(request, env) {
@@ -176,6 +193,7 @@ export async function handleApi(request, env) {
         return value ? new Response(value, { headers: { "content-type": "application/json", "cache-control": "no-store" } }) : err("That route has expired or was deleted.", 404);
       }
       if (method === "DELETE") { await env.ROUTES.delete(key); return json({ ok: true }); }
+      if (method === "PATCH") return await renameRoute(env, request, key);
     }
     return err("Not found.", 404);
   } catch (cause) {

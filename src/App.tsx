@@ -243,6 +243,16 @@ export default function App() {
       void loadSavedRoutes();
     }
   }
+  async function renameSavedRoute(id: string, name: string): Promise<boolean> {
+    setRoutesError('');
+    try {
+      const response = await fetch(`/api/routes/${encodeURIComponent(id)}`, { method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
+      if (!response.ok) { const data = await response.json().catch(() => ({})) as { error?: string }; throw new Error(data.error || 'That route could not be renamed.'); }
+      const data = await response.json() as { name: string };
+      setSavedRoutes((current) => (current || []).map((route) => route.id === id ? { ...route, name: data.name || undefined } : route));
+      return true;
+    } catch (cause) { setRoutesError(cause instanceof Error ? cause.message : 'That route could not be renamed.'); return false; }
+  }
   async function deleteSavedRoute(id: string) {
     setRoutesError('');
     try {
@@ -560,7 +570,7 @@ export default function App() {
             })}</ol>
           </>}
         </section>
-        {account && <MyRoutes account={account} routes={savedRoutes} listError={routesError} onSignIn={requestSignIn} onSignOut={() => { void signOut(); }} onOpen={(id) => { void openSavedRoute(id); }} onDelete={(id) => { void deleteSavedRoute(id); }} />}
+        {account && <MyRoutes account={account} routes={savedRoutes} listError={routesError} onSignIn={requestSignIn} onSignOut={() => { void signOut(); }} onOpen={(id) => { void openSavedRoute(id); }} onDelete={(id) => { void deleteSavedRoute(id); }} onRename={renameSavedRoute} />}
       </section>
       <div className="route-display">
         {plan && <nav className="whole-route" aria-label="Whole route in Google Maps" data-testid="whole-route-links">
