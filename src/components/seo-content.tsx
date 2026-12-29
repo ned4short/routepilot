@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: 'Is my data stored?',
-    answer: 'RoutePilot does not save your entered route on its server. Successful address lookups are cached in your browser. Address requests go to OpenStreetMap Nominatim and OSRM; site analytics are also loaded. Google receives route addresses only when you open a Google Maps link.',
+    answer: 'If you are not signed in, RoutePilot does not save your routes on its server. If you sign in with your email, every route you optimize is saved to your account for 30 days so you can open it on any device, and you can delete any saved route at any time. Successful address lookups are cached in your browser. Address requests go to OpenStreetMap Nominatim and OSRM; site analytics are also loaded. Google receives route addresses only when you open a Google Maps link.',
   },
 ];
 
