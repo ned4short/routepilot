@@ -38,7 +38,7 @@ export function MyRoutes({ account, routes, listError, onSignIn, onSignOut, onOp
     return <section id="my-routes" className="my-routes" aria-label="My routes" data-testid="my-routes">
       <h2 className="section-title">My routes</h2>
       {sentTo ? <div className="statusline" role="status" data-testid="status-link-sent">Check your email ({sentTo}) for a sign-in link from RoutePilot. It works for 20 minutes. <button type="button" className="link-button" onClick={() => { setSentTo(''); }}>Use a different email</button></div> : <>
-        <p className="microcopy">Sign in with your email to save every route you optimize and open it on any device. Saved routes are kept for {account.days} days.</p>
+        <p className="microcopy">Sign in with your email to save every route you optimize and open it on any device. Saved routes are kept for {account.days} days after you last open them.</p>
         <form className="signin-form" onSubmit={async (event) => {
           event.preventDefault(); setFormError(''); setSending(true);
           const problem = await onSignIn(email.trim());
@@ -56,7 +56,7 @@ export function MyRoutes({ account, routes, listError, onSignIn, onSignOut, onOp
 
   return <section id="my-routes" className="my-routes" aria-label="My routes" data-testid="my-routes">
     <div className="result-head"><h2 className="section-title">My routes</h2><button type="button" className="small-action" onClick={onSignOut} data-testid="button-signout">Sign out</button></div>
-    <p className="microcopy">Signed in as <strong>{account.email}</strong>. Every route you optimize is saved here for {account.days} days.</p>
+    <p className="microcopy">Signed in as <strong>{account.email}</strong>. Every route you optimize is saved here. Each route is kept for {account.days} days after you last open it.</p>
     {listError && <div className="alert" role="alert">{listError}</div>}
     {routes === null && !listError && <p className="empty-results">Loading your routes…</p>}
     {routes && routes.length === 0 && <p className="empty-results">No saved routes yet. Optimize a route and it will show up here.</p>}

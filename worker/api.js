@@ -189,8 +189,12 @@ export async function handleApi(request, env) {
       if (parts[1] && !validId(parts[1])) return err("Route not found.", 404);
       const key = `r:${user.uid}:${parts[1]}`;
       if (method === "GET") {
-        const value = await env.ROUTES.get(key);
-        return value ? new Response(value, { headers: { "content-type": "application/json", "cache-control": "no-store" } }) : err("That route has expired or was deleted.", 404);
+        const { value, metadata } = await env.ROUTES.getWithMetadata(key);
+        if (!value) return err("That route has expired or was deleted.", 404);
+        // Opening a route restarts its 30-day clock.
+        const exp = nowSec() + routeDays(env) * 86400;
+        await env.ROUTES.put(key, value, { expiration: exp, metadata: { ...(metadata || {}), exp } });
+        return new Response(value, { headers: { "content-type": "application/json", "cache-control": "no-store" } });
       }
       if (method === "DELETE") { await env.ROUTES.delete(key); return json({ ok: true }); }
       if (method === "PATCH") return await renameRoute(env, request, key);
