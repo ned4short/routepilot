@@ -599,7 +599,7 @@ export default function App() {
         <button className="install" type="button" onClick={installApp} data-testid="button-install-footer">Install app</button>
       </nav>
       <aside className="ned-ads-slot" aria-label="Sponsored content"><div data-ned-ads /></aside>
-      <div className="local-counts">Copyright 2026 <a href="https://www.nedwebservices.com/" target="_blank" rel="noopener noreferrer" data-testid="link-ned-web-services">Ned Web Services</a></div>
+      <div className="local-counts">Copyright 2027 <a href="https://www.nedwebservices.com/" target="_blank" rel="noopener noreferrer" data-testid="link-ned-web-services">Ned Web Services</a></div>
     </footer>
   </main>;
 }
